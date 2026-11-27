@@ -7,7 +7,7 @@
 Install the package:
 
 ```sh
-pi install git:github.com/DevDyhrberg/black-casebook-pi
+pi install git:github.com/DevDyhrberg/pi-black-casebook
 ```
 
 Open Pi in the Git checkout you want to review. If Pi is already open, run `/reload`. Then run:
