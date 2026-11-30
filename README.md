@@ -1,6 +1,10 @@
+![WayneTech terminal: Black Casebook](docs/waynetech.svg)
+
 # Black Casebook
 
 **Code review for committed changes in Pi.** Black Casebook adds `/review` so you can catch bugs and breaking changes before you merge, even if you haven't opened a pull request.
+
+Part of **WayneTech**. For reviewing past coding sessions, see [Oracle](https://github.com/DevDyhrberg/pi-oracle).
 
 ## Quick start
 
