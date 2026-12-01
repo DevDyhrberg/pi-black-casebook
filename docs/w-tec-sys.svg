@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+  <title>W-TEC//SYS: BLACK-CASEBOOK-02</title>
+  <defs>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.24" />
+    </pattern>
+
+
+    <linearGradient id="w-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe49e" />
+      <stop offset="55%" stop-color="#f5b851" />
+      <stop offset="100%" stop-color="#c97a1e" />
+    </linearGradient>
+
+
+    <mask id="w-progressive-slice">
+      <rect x="0" y="0" width="124" height="66" fill="#ffffff" />
+      <rect x="0" y="68.5" width="124" height="5" fill="#ffffff" />
+      <rect x="0" y="77.5" width="124" height="3.5" fill="#ffffff" />
+      <rect x="0" y="86.5" width="124" height="2" fill="#ffffff" />
+    </mask>
+
+
+    <g id="w-mark" mask="url(#w-progressive-slice)">
+      <polygon points="10,22 27,22 40,68 53,42 60,42 60,64 46,89 29,89" />
+      <polygon points="114,22 97,22 84,68 71,42 64,42 64,64 78,89 95,89" />
+    </g>
+  </defs>
+
+
+  <rect x="1" y="1" width="798" height="198" rx="4" fill="#120f0a" stroke="#594320" stroke-width="2" />
+
+
+  <g transform="translate(36, 44)">
+
+    <use href="#w-mark" x="3" y="3" fill="#6e410e" />
+
+    <use href="#w-mark" fill="url(#w-grad)" />
+  </g>
+
+
+  <line x1="184" y1="36" x2="184" y2="164" stroke="#594320" stroke-width="2" />
+
+
+  <g fill="#b38846" transform="translate(216, 49)">
+
+    <path d="M0,0 h1 v5 h1 v-2 h1 v2 h1 v-5 h1 v6 h-1 v1 h-1 v-1 h-1 v1 h-1 v-1 h-1 z" />
+
+    <path d="M7,3 h3 v1 h-3 z" />
+
+    <path d="M12,0 h5 v1 h-2 v6 h-1 v-6 h-2 z" />
+
+    <path d="M19,0 h4 v1 h-3 v2 h2 v1 h-2 v2 h3 v1 h-4 z" />
+
+    <path d="M26,0 h3 v1 h-3 v5 h3 v1 h-3 v-1 h-1 v-5 h1 z" />
+
+    <path d="M37,0 h1 v1 h-1 z M36,1 h1 v2 h-1 z M35,3 h1 v2 h-1 z M34,5 h1 v2 h-1 z" />
+
+    <path d="M41,0 h1 v1 h-1 z M40,1 h1 v2 h-1 z M39,3 h1 v2 h-1 z M38,5 h1 v2 h-1 z" />
+
+    <path d="M47,0 h3 v1 h-3 v2 h3 v1 h1 v2 h-1 v1 h-3 v-1 h3 v-2 h-3 v-1 h-1 v-2 z" />
+
+    <path d="M53,0 h1 v3 h1 v-3 h1 v3 h-1 v1 h-1 v3 h-1 v-3 h-1 v-1 z" />
+
+    <path d="M60,0 h3 v1 h-3 v2 h3 v1 h1 v2 h-1 v1 h-3 v-1 h3 v-2 h-3 v-1 h-1 v-2 z" />
+  </g>
+
+
+  <path role="img" aria-label="02 / Code Review" fill="#b38846" transform="translate(646, 49)" d="
+    M0 1h1v5H0z M1 0h3v1H1z M1 6h3v1H1z M4 1h1v5H4z
+    M7 1h1v1H7z M7 5h1v1h4v1H7z M8 0h3v1H8z M9 4h1v1H9z M10 3h1v1h-1z M11 1h1v2h-1z
+    M22 5h1v2h-1z M23 2h1v3h-1z M24 0h1v2h-1z
+    M35 1h1v5h-1z M36 0h4v1h-4z M36 6h4v1h-4z
+    M42 1h1v5h-1z M43 0h3v1h-3z M43 6h3v1h-3z M46 1h1v5h-1z
+    M49 0h4v1h-3v5h3v1h-4z M53 1h1v5h-1z
+    M56 0h5v1h-4v2h3v1h-3v2h4v1h-5z M64 3h3v1h-3z
+    M70 0h4v1h-3v2h3v1h-1v1h-1v-1h-1v3h-1z M73 5h1v1h-1z M74 1h1v2h-1z M74 6h1v1h-1z
+    M77 0h5v1h-4v2h3v1h-3v2h4v1h-5z
+    M84 0h1v5h-1z M85 5h1v1h-1z M86 6h1v1h-1z M87 5h1v1h-1z M88 0h1v5h-1z
+    M92 0h3v1h-1v5h1v1h-3v-1h1v-5h-1z
+    M98 0h5v1h-4v2h3v1h-3v2h4v1h-5z
+    M105 0h1v5h1v1h-1v1h-1z M107 3h1v2h-1z M108 5h1v-5h1v7h-1v-1h-1z" />
+
+
+  <line x1="216" y1="68" x2="756" y2="68" stroke="#594320" stroke-width="1" />
+
+
+  <g role="img" aria-label="Black Casebook-02" fill="#ffdf94" fill-rule="evenodd" transform="translate(216, 88)">
+    <path d="M0 0h20v4h4v10h-4v4h4v10h-4v4H0z M6 6h12v7H6z M6 19h12v7H6z" />
+    <path d="M32 0h6v26h16v6H32z" />
+    <path d="M66 0h16v4h4v28h-6V20H68v12h-6V4h4z M68 6h12v8H68z" />
+    <path d="M98 0h16v4h4v4h-6V6h-12v20h12v-2h6v4h-4v4H98v-4h-4V4h4z" />
+    <path d="M126 0h6v13h4V9h4V5h4V0h6v7h-4v4h-4v4h-4v2h4v4h4v4h4v7h-6v-5h-4v-4h-4v-4h-4v13h-6z" />
+    <path d="M160 13h14v6h-14z" />
+    <path d="M186 0h16v4h4v4h-6V6h-12v20h12v-2h6v4h-4v4h-16v-4h-4V4h4z" />
+    <path d="M218 0h16v4h4v28h-6V20h-12v12h-6V4h4z M220 6h12v8h-12z" />
+    <path d="M250 0h20v6h-18v7h14v4h4v11h-4v4h-20v-6h18v-7h-14v-4h-4V4h4z" />
+    <path d="M278 0h20v6h-14v7h11v6h-11v7h14v6h-20z" />
+    <path d="M306 0h20v4h4v10h-4v4h4v10h-4v4h-20z M312 6h12v7h-12z M312 19h12v7h-12z" />
+    <path d="M342 0h16v4h4v24h-4v4h-16v-4h-4V4h4z M344 6h12v20h-12z" />
+    <path d="M374 0h16v4h4v24h-4v4h-16v-4h-4V4h4z M376 6h12v20h-12z" />
+    <path d="M402 0h6v13h4V9h4V5h4V0h6v7h-4v4h-4v4h-4v2h4v4h4v4h4v7h-6v-5h-4v-4h-4v-4h-4v13h-6z" />
+    <path d="M436 13h14v6h-14z" />
+    <path d="M462 0h16v4h4v24h-4v4h-16v-4h-4V4h4z M464 6h12v20h-12z M466 18h4v4h-4z M470 10h4v4h-4z" />
+    <path d="M494 0h16v4h4v11h-4v4h-8v4h-6v3h18v6h-24V21h4v-4h8v-4h6V6h-12v3h-6V4h4z" />
+  </g>
+
+
+  <g transform="translate(216, 152)" font-family="&#39;Courier New&#39;, Courier, monospace" font-size="17" font-weight="bold">
+    <text x="0" y="0" fill="#d99b38">&gt; /review</text>
+    <rect x="102" y="-13" width="10" height="16" fill="#ffdf94">
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.1s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+
+  <rect x="2" y="2" width="796" height="196" rx="3" fill="url(#scanlines)" pointer-events="none" />
+</svg>
