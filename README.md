@@ -8,11 +8,13 @@ Black Casebook ships one [prompt template](prompts/review.md), not an extension 
 
 ## Install and load
 
-For a stable install, use a version-pinned command from the [release notes](https://github.com/DevDyhrberg/pi-black-casebook/releases) when one is available. To follow the default branch, install the unpinned source:
+Once the [first release](https://github.com/DevDyhrberg/pi-black-casebook/releases) is published, install the `stable` branch:
 
 ```sh
-pi install git:github.com/DevDyhrberg/pi-black-casebook
+pi install git:github.com/DevDyhrberg/pi-black-casebook@stable
 ```
+
+Run `pi update --extensions` to pick up published releases. To follow `main` instead, omit `@stable`.
 
 For a local checkout, run `pi install .` from the package root. If you previously installed the template by hand, move `~/.pi/agent/prompts/review.md` out of the `prompts/` directory to avoid a duplicate command. Open Pi in the Git checkout you want to review, or run `/reload` if it's already open. Use `pi list` to see configured packages.
 
@@ -40,3 +42,9 @@ Add written notes or paths to `.md` or `.mdc` files to provide review context. T
 The template asks the agent to preserve your working tree and index and to implement fixes only on request. This is a prompt instruction, not a read-only sandbox. Review the template before using it with an agent that can run commands.
 
 Code, diffs, review instructions, and command output the agent reads may be sent to Pi's configured model provider. A PR lookup also contacts GitHub through `gh`. Black Casebook does not write a separate report file; the result appears in the Pi conversation and can be retained in its session history.
+
+## Cutting a release
+
+On GitHub, open **Actions → Release → Run workflow** on `main`. Choose `current` for the first release (`v0.1.0`), then choose `patch`, `minor`, or `major` to bump the version for future releases. The workflow checks that the prompt exists, pushes the tag, publishes a GitHub Release with generated notes, and then advances `stable`. It does not publish to npm.
+
+You can also push a `vX.Y.Z` tag that matches `package.json` at the tagged commit. If the tag was pushed but publication or the `stable` update failed, retry from that tag: `gh workflow run release.yml --ref vX.Y.Z`.
