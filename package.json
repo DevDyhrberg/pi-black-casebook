@@ -1,6 +1,8 @@
 {
   "name": "black-casebook",
   "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
   "description": "Evidence-first code review for Pi.",
   "keywords": ["pi-package"]
 }

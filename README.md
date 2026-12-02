@@ -2,51 +2,41 @@
 
 # Black Casebook
 
-**Code review for committed changes in Pi.** Black Casebook adds `/review` so you can catch bugs and breaking changes before you merge, even if you haven't opened a pull request.
+**Review committed code in [Pi](https://pi.dev), with or without a pull request.** Run `/review` before merging to catch bugs, breaking changes, and gaps or duplication in tests. For reviewing past coding-agent sessions instead, see [Oracle](https://github.com/DevDyhrberg/pi-oracle).
 
-For reviewing past coding sessions, see [Oracle](https://github.com/DevDyhrberg/pi-oracle).
+Black Casebook ships one [prompt template](prompts/review.md), not an extension or a static analyzer. Pi expands `/review` into instructions for its coding agent. The agent uses its available tools to inspect Git snapshots and surrounding code, then writes a report in the conversation.
 
-## Quick start
+## Install and load
 
-Install the package:
+For a stable install, use a version-pinned command from the [release notes](https://github.com/DevDyhrberg/pi-black-casebook/releases) when one is available. To follow the default branch, install the unpinned source:
 
 ```sh
 pi install git:github.com/DevDyhrberg/pi-black-casebook
 ```
 
-Open Pi in the Git checkout you want to review. If Pi is already open, run `/reload`. Then run:
+For a local checkout, run `pi install .` from the package root. If you previously installed the template by hand, move `~/.pi/agent/prompts/review.md` out of the `prompts/` directory to avoid a duplicate command. Open Pi in the Git checkout you want to review, or run `/reload` if it's already open. Use `pi list` to see configured packages.
 
-```text
-/review
-```
+## Choose what to review
 
-Already cloned Black Casebook? Run `pi install .` from its root instead. If you previously installed `/review` by hand, move `~/.pi/agent/prompts/review.md` out of the `prompts/` directory so Pi loads only the packaged version.
-
-## How `/review` works
-
-A diff shows what changed, but not always what could break. `/review` traces changes to the code that depends on them so you can decide what needs fixing before you merge.
-
-1. **Names the commits under review.** By default, it compares your branch tip with the point where your branch diverged from the default branch. It leaves uncommitted work out unless you ask to include it, so unrelated edits don't influence the findings.
-2. **Reads beyond the diff.** It checks callers, tests, and configuration in the commits being compared. It looks for bugs, breaking changes, and missing or redundant tests, and separates new problems from ones that were already there.
-3. **Explains each finding.** The report points to the relevant code, describes what triggers the problem, and suggests a fix. It identifies blockers and says what couldn't be verified.
-
-For example, a finding might look like this:
-
-> **Medium · Breaking change · High confidence — `api/orders.ts:42`**
->
-> This change renames `nextCursor` to `cursor` in the orders response. `web/orders.ts:87` still reads `nextCursor` and stops when it's missing, so customers with more than one page of orders would only see the first page. Keep `nextCursor` available until clients migrate.
-
-`/review` doesn't edit your files or change what's staged unless you ask for fixes. It may run a focused unit test to check a finding, but a clean report doesn't replace your usual tests or human sign-off.
-
-## Usage
-
-Use an argument to pick a different base, compare two commits, or target a pull request.
-
-| Command | What it reviews |
+| Command | Scope |
 | --- | --- |
-| `/review` | Committed changes on your branch since it diverged from the default branch. |
-| `/review origin/main` | Committed changes on your branch using `origin/main` as the base. |
-| `/review abc123..def456` | The differences between two commits. |
-| `/review 123 focus on backward compatibility` | Pull request #123, with extra attention to backward compatibility. Check out the PR branch first. |
+| `/review` | From where the current branch diverged from the locally known default branch to `HEAD`. |
+| `/review origin/main` | From the merge base of `origin/main` and `HEAD` to `HEAD`. A lone SHA also acts as a base, not as a request to review one commit. |
+| `/review abc123..def456` | The direct diff between the two committed snapshots. With `abc123...def456`, the starting point is their merge base instead. |
+| `/review 123 focus on backward compatibility` | GitHub PR #123, with extra attention to compatibility. A PR URL works too. |
 
-You need Git. You only need the GitHub CLI (`gh`) when reviewing a pull request by number or URL. Black Casebook uses your existing Pi review instructions when it finds them; no extra skills or extensions are required.
+You need Git, and `gh` only for PR targets. The PR route checks that the PR belongs to this repository and its head matches local `HEAD`. If they don't match, the agent asks which snapshot to review instead of switching branches. Local refs can be stale; the agent is told to ask before fetching.
+
+Add written notes or paths to `.md` or `.mdc` files to provide review context. The prompt also tells the agent to read the global and project `AGENTS` guidance it finds unless you opt out of that additional read with `omit AGENTS.md`. Instructions already active in Pi still apply.
+
+## What the agent does
+
+1. **Announces the scope.** It resolves the endpoints to commit SHAs and names the range and branch before reviewing. By default, staged, unstaged, and untracked changes are excluded. If you explicitly include them, the agent reports them separately.
+2. **Checks the code around the diff.** It compares committed snapshots and follows affected callers, tests, and configuration. It separates newly introduced issues from pre-existing ones. The review can be static; focused unit tests are optional and only appropriate when the test inputs match the reviewed snapshot. Integration tests and live-service checks are out of scope.
+3. **Reports what it found.** The report starts with **No blocking findings**, **Blocking findings**, or **Review incomplete**. Findings cite the relevant code, explain the trigger and consequence, and suggest a fix. The report distinguishes bugs from compatibility risks and calls out test gaps, redundant tests, and anything it couldn't verify. No blockers found is not approval to deploy.
+
+## Data and side effects
+
+The template asks the agent to preserve your working tree and index and to implement fixes only on request. This is a prompt instruction, not a read-only sandbox. Review the template before using it with an agent that can run commands.
+
+Code, diffs, review instructions, and command output the agent reads may be sent to Pi's configured model provider. A PR lookup also contacts GitHub through `gh`. Black Casebook does not write a separate report file; the result appears in the Pi conversation and can be retained in its session history.
